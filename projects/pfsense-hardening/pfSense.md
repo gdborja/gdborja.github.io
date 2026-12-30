@@ -199,6 +199,9 @@ Trabajar con alias en pfSense da orden, claridad y flexibilidad.Permite administ
 </p>
 - En la pestaña **Ports**, asignamos alias a los puertos correspondientes.
 
+<p>
+  <img src="img/32.png" alt="Asignación de IP a VLAN" width="500px"/>
+</p>
 
 
 ### 3.6 Crear las reglas de firewall para bloquear tráfico entre redes
