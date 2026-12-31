@@ -1,6 +1,6 @@
 # Plan de cumplimiento y ciberseguridad para una pyme TIC
 
-**Autor:** [Tu nombre] · Máster de FP en Seguridad en Tecnologías de la Información · Módulo de Normativa
+· Módulo de Normativa
 
 > Caso práctico académico. La empresa **AtlánticoTI** y sus datos son ficticios. Versiones de las normas revisadas a diciembre de 2026.
 
