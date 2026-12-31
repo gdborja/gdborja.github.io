@@ -1,166 +1,151 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Borja García Dévora | Administrador de sistemas y ciberseguridad</title>
-<meta name="description" content="Porfolio de Borja García Dévora: administración de sistemas, bastionado, monitorización y análisis forense.">
-<meta property="og:title" content="Borja García Dévora | Sistemas y ciberseguridad">
-<meta property="og:description" content="Laboratorios documentados de bastionado, monitorización y análisis forense.">
-<meta property="og:image" content="https://gdborja.github.io/assets/avatar.jpg">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Borja García Dévora</title>
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Merriweather:wght@300;400;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fff;--text:#202124;--muted:#5f6368;--line:#e3e3e0;--accent:#8a2432;--soft:#f7f6f4}
-@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#181818;--text:#ececea;--muted:#a8a8a4;--line:#333331;--accent:#e59aa3;--soft:#222221}}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 "Source Sans 3",system-ui,sans-serif}
-a{color:var(--accent);text-underline-offset:3px}
-a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.wrap{max-width:920px;margin:auto;padding:0 24px}
-header{border-top:5px solid var(--accent);border-bottom:1px solid var(--line);background:var(--soft);padding:24px 0}
-.hero{display:flex;align-items:center;gap:20px}
-.avatar{width:88px;height:88px;flex:none;border-radius:50%;object-fit:cover;background:var(--line);text-align:center;line-height:88px;font-size:13px;overflow:hidden}
-h1{font:600 1.9rem/1.2 "Source Serif 4",Georgia,serif;margin:0}
-.role{margin:2px 0 6px;color:var(--muted)}
-.links{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0}
-nav.wrap{display:flex;flex-wrap:wrap;gap:24px;padding:14px 24px 0}
-nav a{color:var(--text);text-decoration:none}
-nav a:hover{color:var(--accent)}
-.intro{font-size:1.15rem;max-width:64ch;margin:28px 0 0}
-h2{font:600 1.4rem "Source Serif 4",Georgia,serif;margin:44px 0 8px}
-.group{display:grid;grid-template-columns:200px 1fr;gap:24px;border-top:1px solid var(--line);padding:18px 0}
-.area{margin:8px 0;font-size:1rem;color:var(--muted);font-weight:600}
-.project{display:flex;gap:16px;align-items:center;padding:8px;border-radius:4px;color:inherit;text-decoration:none}
-.project:hover{background:var(--soft)}
-.project:hover h3{color:var(--accent);text-decoration:underline}
-.project img{width:48px;height:48px;flex:none;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:4px;padding:4px;font-size:0}
-.project h3{margin:0;font-size:1.05rem}
-.project p{margin:0;color:var(--muted)}
-dl{display:grid;grid-template-columns:200px 1fr;gap:10px 24px;margin:0;border-top:1px solid var(--line);padding-top:18px}
-dt{font-weight:600}
-dd{margin:0}
-footer{margin-top:48px;padding:20px 0;border-top:1px solid var(--line)}
-@media (max-width:640px){.hero{align-items:flex-start}.avatar{width:64px;height:64px;line-height:64px;font-size:11px}h1{font-size:1.5rem}.group,dl{grid-template-columns:1fr;gap:4px}dd{margin-bottom:10px}}
+  :root{
+    --bg:#fafafa; --muted:#6b7280; --text:#0b1220; --accent:#111827;
+    --card-bg:#fff; --gap:28px;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;color:var(--text);background:var(--bg);}
+  /* clave: hacer que el body sea un flex column para poder empujar el footer abajo */
+  body{display:flex;flex-direction:column;}
+  a{color:inherit}
+  /* .site-wrap ocupa todo el espacio flexible disponible entre header y footer */
+  .container{flex:1;max-width:1120px;margin:44px auto;padding:28px;display:flex;flex-direction:column}
+  /* HERO */
+  .hero{
+    display:flex;align-items:center;gap:22px;padding:40px;border-radius:8px;background:linear-gradient(180deg,#ffffff, #fbfbfb);box-shadow:0 10px 30px rgba(12,16,20,0.04);border:1px solid rgba(12,16,20,0.04);
+  }
+  .hero .photo{width:110px;height:110px;border-radius:10px;overflow:hidden;flex:0 0 110px}
+  .hero .photo img{width:100%;height:100%;object-fit:cover;display:block}
+  .hero .headline h1{margin:0;font-family:Merriweather,serif;font-size:28px;font-weight:700}
+  .hero .headline p{margin:8px 0 0;color:var(--muted);font-size:15px;max-width:760px}
+  /* GRID */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap);margin-top:34px}
+  .card{
+    display:block;background:var(--card-bg);border-radius:8px;overflow:hidden;text-decoration:none;color:inherit;
+    border:1px solid rgba(12,16,20,0.04);box-shadow:0 6px 18px rgba(12,16,20,0.04);transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(12,16,20,0.08)}
+  .card .thumb{height:170px;display:block;overflow:hidden;background:#efefef}
+  .card .thumb img{width:100%;height:100%;object-fit:contain;display:block}
+  .card .body{padding:18px}
+  .card h3{margin:0 0 6px;font-size:1.05rem;font-weight:600;font-family:Merriweather,serif}
+  .card p{margin:0;color:var(--muted);font-size:0.92rem}
+  /* main debe crecer para empujar el footer hacia abajo */
+  main{flex:1;display:flex;flex-direction:column}
+  /* Responsive */
+  @media (max-width:960px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:560px){.hero{flex-direction:column;align-items:flex-start}.grid{grid-template-columns:1fr} .card .thumb{height:140px}}
+  /* Footer small (queda al fondo) */
+  footer{margin-top:30px;color:var(--muted);font-size:13px;text-align:center;padding:18px 0}
 </style>
 </head>
 <body>
-<header>
-  <div class="wrap hero">
-    <img class="avatar" src="/assets/avatar.jpg" alt="Foto">
-    <div>
-      <h1>Borja García Dévora</h1>
-      <p class="role">Administrador de sistemas informáticos en red, especializado en ciberseguridad</p>
-      <p class="links">
-        <a href="mailto:borja.contactotf@gmail.com">borja.contactotf@gmail.com</a>
-        <a href="https://github.com/gdborja">GitHub</a>
-      </p>
-    </div>
+  <div class="container">
+    <header class="hero" role="banner">
+      <div class="photo"><img src="/assets/avatar.jpg" alt="Foto Borja G."></div>
+      <div class="headline">
+        <h1>Borja García Dévora</h1>
+        <p>Administrador de Sistemas Informáticos en Red
+ especializado en ciberseguridad.</p>
+      </div>
+    </header>
+
+    <main>
+      <section class="grid" aria-label="Proyectos">
+        <!-- CARD -->
+        <a class="card" href="https://github.com/gdborja/gdborja.github.io/blob/main/projects/forense/Investigaci%C3%B3n%20Forense.md">
+          <div class="thumb"><img src="/assets/thumbs/autopsy-logo.svg" alt="Forense"></div>
+          <div class="body">
+            <h3>Análisis Forense</h3>
+            <p>Verificación de evidencias, extracción de artefactos y redacción de informe.</p>
+          </div>
+        </a>
+
+          <a class="card" href="https://github.com/gdborja/gdborja.github.io/blob/main/projects/volatility/README.md">
+          <div class="thumb"><img src="/assets/thumbs/volatility.png" alt="Volatility"></div>
+          <div class="body">
+            <h3>Volatility, análisis forense </h3>
+            <p>Análisis de memoria RAM usando Volatility.</p>
+          </div>
+        </a>
+
+        <a class="card" href="https://github.com/gdborja/gdborja.github.io/blob/main/projects/pfsense-hardening/pfSense.md">
+          <div class="thumb"><img src="/assets/thumbs/PfSense_logo.png" alt="pfSense"></div>
+          <div class="body">
+            <h3>Bastionado — pfSense</h3>
+            <p>Instalación en VM, reglas, NAT. Laboratorio documentado.</p>
+          </div>
+        </a>
+
+        <a class="card" href="https://github.com/gdborja/gdborja.github.io/blob/main/projects/postfix-servidor-correo/README.md">
+          <div class="thumb"><img src="/assets/thumbs/postfix.png" alt="postfix"></div>
+          <div class="body">
+            <h3>Postfix servidor de correo</h3>
+            <p>Instalación y configuración de un servidor de correo empresarial.</p>
+          </div>
+        </a>
+
+        <a class="card" href="https://github.com/gdborja/gdborja.github.io/blob/main/projects/wazuh-deploy/README.md">
+          <div class="thumb"><img src="/assets/thumbs/Wazuh-Logo.png" alt="Wazuh"></div>
+          <div class="body">
+            <h3>Wazuh — Despliegue</h3>
+            <p>Manager + agentes, integración con Elastic y reglas de detección para SSH y cambios de ficheros.</p>
+          </div>
+        </a>
+
+        <a class="card" href="https://github.com/gdborja/gdborja.github.io/blob/main/projects/elk-kibana/README.md">
+          <div class="thumb"><img src="/assets/thumbs/ELK.png" alt="ELK"></div>
+          <div class="body">
+            <h3>Kibana / ELK</h3>
+            <p>Pipeline Filebeat → Logstash → Kibana → Suricata. Dashboards para detección de picos y errores.</p>
+          </div>
+        </a>
+
+        <a class="card" href="https://github.com/gdborja/gdborja.github.io/blob/main/projects/zabbix-monitoring/README.md">
+          <div class="thumb"><img src="/assets/thumbs/Zabbix.png" alt="Zabbix"></div>
+          <div class="body">
+            <h3>Zabbix — Monitorización</h3>
+            <p>Templates y triggers para CPU, disco y servicio web (alertas y notificaciones).</p>
+          </div>
+        </a>
+
+        <a class="card" href="https://github.com/gdborja/gdborja.github.io/blob/main/projects/fail2ban/README.md">
+          <div class="thumb"><img src="/assets/thumbs/fail2ban.jpeg" alt="Fail2Ban"></div>
+          <div class="body">
+            <h3>Fail2Ban</h3>
+            <p>Prevenir intrusiones interceptando y bloqueando la conexión.</p>
+          </div>
+        </a>
+        <a class="card" href="https://github.com/gdborja/gdborja.github.io/blob/main/projects/Normativa/README.md">
+          <div class="thumb"><img src="assets/thumbs/normas-iso.jpg" alt="Normativa"></div>
+          <div class="body">
+            <h3>Normativa</h3>
+            <p>Normativa de referencia para la seguridad informática y de la información</p>
+          </div>
+        </a>
+
+      </section>
+    </main>
   </div>
-</header>
-<nav class="wrap" aria-label="Secciones">
-  <a href="#proyectos">Proyectos</a>
-  <a href="#competencias">Competencias</a>
-  <a href="#formacion">Formación</a>
-</nav>
 
-<main class="wrap">
-  <p class="intro">Instalo, protejo y monitorizo sistemas. Estos son mis laboratorios documentados. Busco una oportunidad en administración de sistemas o ciberseguridad.</p>
-  <section id="proyectos">
-    <h2>Proyectos</h2>
-
-    <div class="group">
-      <h3 class="area">Defensa y bastionado</h3>
-      <div>
-      <a class="project" href="https://github.com/gdborja/gdborja.github.io/blob/main/projects/pfsense-hardening/pfSense.md">
-        <img src="/assets/thumbs/PfSense_logo.png" alt="">
-        <div><h3>Bastionado con pfSense</h3><p>Instalación en máquina virtual, reglas de cortafuegos y NAT.</p></div>
-      </a>
-      <a class="project" href="https://github.com/gdborja/gdborja.github.io/blob/main/projects/fail2ban/README.md">
-        <img src="/assets/thumbs/fail2ban.jpeg" alt="">
-        <div><h3>Mitigación de ataques con Fail2ban</h3><p>Filtros propios frente a DoS y fuerza bruta, validados con ataques controlados.</p></div>
-      </a>
-      </div>
-    </div>
-
-    <div class="group">
-      <h3 class="area">Análisis forense</h3>
-      <div>
-      <a class="project" href="https://github.com/gdborja/gdborja.github.io/blob/main/projects/volatility/README.md">
-        <img src="/assets/thumbs/volatility.png" alt="">
-        <div><h3>Análisis de memoria con Volatility</h3><p>Reconstrucción de una intrusión a partir de volcados de memoria RAM.</p></div>
-      </a>
-      <a class="project" href="https://github.com/gdborja/gdborja.github.io/blob/main/projects/forense/Investigaci%C3%B3n%20Forense.md">
-        <img src="/assets/thumbs/autopsy-logo.svg" alt="">
-        <div><h3>Investigación forense</h3><p>Verificación de evidencias, extracción de artefactos e informe.</p></div>
-      </a>
-      </div>
-    </div>
-
-    <div class="group">
-      <h3 class="area">Monitorización y detección</h3>
-      <div>
-      <a class="project" href="https://github.com/gdborja/gdborja.github.io/blob/main/projects/wazuh-deploy/README.md">
-        <img src="/assets/thumbs/Wazuh-Logo.png" alt="">
-        <div><h3>Despliegue de Wazuh</h3><p>Manager y agentes, integración con Elastic y reglas para SSH y cambios en ficheros.</p></div>
-      </a>
-      <a class="project" href="https://github.com/gdborja/gdborja.github.io/blob/main/projects/elk-kibana/README.md">
-        <img src="/assets/thumbs/ELK.png" alt="">
-        <div><h3>ELK y Kibana</h3><p>Ingesta con Filebeat, Logstash y Suricata, con paneles para detectar picos y errores.</p></div>
-      </a>
-      <a class="project" href="https://github.com/gdborja/gdborja.github.io/blob/main/projects/zabbix-monitoring/README.md">
-        <img src="/assets/thumbs/Zabbix.png" alt="">
-        <div><h3>Monitorización con Zabbix</h3><p>Plantillas y alertas para CPU, disco y servicio web.</p></div>
-      </a>
-      </div>
-    </div>
-
-    <div class="group">
-      <h3 class="area">Servicios y normativa</h3>
-      <div>
-      <a class="project" href="https://github.com/gdborja/gdborja.github.io/blob/main/projects/postfix-servidor-correo/README.md">
-        <img src="/assets/thumbs/postfix.png" alt="">
-        <div><h3>Servidor de correo con Postfix</h3><p>Instalación y configuración de un servidor de correo empresarial.</p></div>
-      </a>
-      <a class="project" href="https://github.com/gdborja/gdborja.github.io/blob/main/projects/Normativa/README.md">
-        <img src="/assets/thumbs/normas-iso.jpg" alt="">
-        <div><h3>Cumplimiento y normativa</h3><p>Plan para una pyme con normas ISO, ENS, análisis de riesgos y continuidad.</p></div>
-      </a>
-      </div>
-    </div>
-  </section>
-
-  <section id="competencias">
-    <h2>Competencias</h2>
-    <dl>
-      <dt>Sistemas y servicios</dt><dd>Linux (Ubuntu), Windows, VirtualBox, Apache, SSH, Postfix</dd>
-      <dt>Seguridad de red</dt><dd>pfSense, iptables, Fail2ban, Suricata</dd>
-      <dt>Monitorización</dt><dd>Wazuh, ELK y Kibana, Zabbix</dd>
-      <dt>Análisis forense</dt><dd>Volatility 2 y 3, Autopsy, Sysinternals</dd>
-      <dt>Normativa</dt><dd>ISO/IEC 27001, ISO 22301, ENS, RGPD</dd>
-    </dl>
-  </section>
-
-  <section id="formacion">
-    <h2>Formación</h2>
-    <dl>
-      <dt>Especialización</dt><dd>Curso de Especialización en Ciberseguridad en Tecnologías de la Información, 2024-2025</dd>
-      <dt>Grado superior</dt><dd>Administración de Sistemas Informáticos en Red</dd>
-    </dl>
-  </section>
-</main>
-
-<footer id="contacto">
-  <div class="wrap">
-    <p>¿Buscas a alguien para tu equipo? Escríbeme a <a href="mailto:borja.contactotf@gmail.com">borja.contactotf@gmail.com</a></p>
-    <!-- Cuando tengas la URL de tu perfil, descomenta:
-    <p><a href="https://www.linkedin.com/in/TU-PERFIL">LinkedIn</a></p>
-    -->
-  </div>
-</footer>
+  <footer>
+    <small>Borja García Dévora • <a href="mailto:borja.contactotf@gmail.com">borja.contactotf@gmail.com</a> • <a href="https://www.infojobs.net/candidate/cv/view/index.xhtml" target="_blank" rel="noopener">InfoJobs</a></small>
+  </footer>
 </body>
 </html>
+
+
+
+
+
 
 
 
